@@ -1,0 +1,44 @@
+from machine import Pin
+from time import sleep
+
+led = Pin(28, Pin.OUT)
+led2 = Pin(27, Pin.OUT)
+
+l1_on = True
+l1_time = 0.3
+l1_timeleft = l1_time
+l2_on = True
+l2_time = 0.5
+l2_timeleft = l2_time
+
+led.on()
+led2.on()
+
+while True:
+    if l1_time < l2_time:
+        Shortest = l1_time
+        sleep(Shortest)
+        l1_timeleft -= Shortest
+        l2_timeleft -= Shortest
+    
+    else:
+        Shortest = l2f_time
+        sleep(Shortest)
+        l1_timeleft -= Shortest
+        l2_timeleft -= Shortest
+    
+    if l1_timeleft <= 0:
+        if l1_on == True:
+            led.off()
+            l1_on = False
+        elif l1_on == False:
+            led.on()
+            l1_on = True
+    
+    if l2_timeleft <= 0:
+        if l2_on == True:
+            led2.off()
+            l2_on = False
+        elif l2_on == False:
+            led2.on()
+            l2_on = True
